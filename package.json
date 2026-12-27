@@ -1,0 +1,12 @@
+{
+  "name": "alibu-business-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALIBU Architectural Services business operations hub",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
