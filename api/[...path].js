@@ -23,7 +23,7 @@ const email=e=>String(e||'').trim().toLowerCase().slice(0,254);
 async function audit(u,a,t,id,details={}){await db()`INSERT INTO audit_logs(actor_id,action,table_name,record_id,details) VALUES (${u.id},${a},${t},${id||null},${JSON.stringify(details)}::jsonb)`}
 module.exports=async function handler(req,res){
  try{
-  const parts=new URL(req.url,'https://alibu.invalid').pathname.split('/').filter(Boolean).slice(1),method=req.method||'GET';
+  const parts=new URL(req.url,'https://alibu.invalid').pathname.split('/').filter(Boolean).slice(1).join('/').split('__').filter(Boolean),method=req.method||'GET';
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','DENY');
   if(!sameOrigin(req)&&['POST','PUT','PATCH','DELETE'].includes(method))return json(res,403,{error:'Cross-origin request rejected'});
   if(method==='GET'&&parts[0]==='health')return json(res,200,{ok:true,service:'alibu-business-hub-api'});
